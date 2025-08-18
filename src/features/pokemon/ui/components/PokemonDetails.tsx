@@ -18,11 +18,14 @@ type PokemonDetailsProps = {
 export const PokemonDetails: React.FC<PokemonDetailsProps> = ({ id, name, image }) => {
 
   const { data, loading, error, reload } = useAsync((signal) => getPokemonById(signal, id), [id]);
+  // The reason you pass signal into getPokemonById
+  // Because useAsync is deliberately decoupled from fetch.
+  // It provides a cancellation token (AbortSignal) but leaves it to your async function to decide how (or whether) to use it
 
   if (loading && !data) return <Loader />;
-  if (error) return <ErrorView onRetry={reload} />;
+  if (error) return <ErrorView onRetry={reload} />; //should pass error message
 
-  const detail = data!;
+  const detail = data!; // detail is treated as PokemonDetail, not PokemonDetail | null
   const niceImg =
     detail?.sprites?.other?.['official-artwork']?.front_default || image;
 

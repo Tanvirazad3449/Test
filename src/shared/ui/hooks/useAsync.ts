@@ -5,7 +5,7 @@ export function useAsync<T>(fn: (signal: AbortSignal) => Promise<T>, deps: any[]
   const [loading, setLoading] = useState(true);
   const [error, setErr] = useState<unknown>(null);
   const abortRef = useRef<AbortController | null>(null);
-
+// abortRef: holds the current AbortController so the in-flight request can be cancelled.
   const run = useCallback(async () => {
     abortRef.current?.abort();
     const controller = new AbortController();

@@ -11,6 +11,7 @@ export async function getPokemonList(signal: AbortSignal, page = 1, limit = 20) 
   
   const items = json.results.map((r) => {
     const m = r.url.match(/\/pokemon\/(\d+)\//);
+    // Looks for a URL segment like /pokemon/25/
     const id = m ? Number(m[1]) : 0;
     const image = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
     return { id, name: r.name, image };
@@ -23,6 +24,7 @@ export async function getPokemonById(signal: AbortSignal, id: number) {
   const res = await fetch(`${BASE}/pokemon/${id}`, { signal });
   if (!res.ok) throw new Error('Not found');
   return (await res.json()) as import('../domain/types').PokemonDetail;
+  //Parse the response body as JSON and then tell TypeScript to treat it as a PokemonDetail object from ../domain/types
 }
 
 export async function getPokemonByName(signal: AbortSignal, name: string) {
