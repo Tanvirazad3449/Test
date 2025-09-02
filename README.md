@@ -1,6 +1,6 @@
 # Pokédex App (React Native)
 
-Built for **justDice (appLike Group Hamburg)** with **React Native** (v0.80) and **React Navigation**, implementing a small Pokédex-style app using the [PokéAPI v2](https://pokeapi.co/).
+Built with **React Native** (v0.80) and **React Navigation**, implementing a small Pokédex-style app using the [PokéAPI v2](https://pokeapi.co/).
 
 The app is structured using a **feature folder architecture** with a shared UI components folder, and follows clean architecture principles where possible.
 
